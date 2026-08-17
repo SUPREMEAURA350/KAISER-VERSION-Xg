@@ -1,4 +1,4 @@
--- KAISER_V1 Script for Brookhaven RP (100% Custom UI - No Rayfield)
+-- KAISER_V3 SPAMMER Script for Brookhaven RP (100% Custom UI - No Rayfield)
 -- Created by KING_KAISER | Username: SUPREME_AURA350
 
 local Players = game:GetService("Players")
@@ -22,10 +22,10 @@ local function onExecution()
         if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
             local generalChannel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
             if generalChannel then
-                generalChannel:SendAsync("KAISER_V1 Script Activated!")
+                generalChannel:SendAsync("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ KAISER_V3 SPAMMER LOADED")
             end
         else
-            ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer("KAISER_V1 Script Activated!", "All")
+            ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ KAISER_V3 SPAMMER LOADED", "All")
         end
     end)
 
@@ -85,7 +85,7 @@ local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, -40, 1, 0)
 Title.Position = UDim2.new(0, 12, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "KAISER_V1"
+Title.Text = "⚔️ KAISER_V3 SPAMMER ⚔️"
 Title.TextColor3 = Color3.fromRGB(255, 255, 255)
 Title.TextSize = 14
 Title.Font = Enum.Font.SourceSansBold
@@ -107,13 +107,13 @@ local MinBtnCorner = Instance.new("UICorner")
 MinBtnCorner.CornerRadius = UDim.new(0, 6)
 MinBtnCorner.Parent = MinimizeBtn
 
--- 3. Minimized Floating Square Tab (Red with 'K')
+-- 3. Minimized Floating Square Tab (Red with '🔱')
 local MinimizedIcon = Instance.new("TextButton")
 MinimizedIcon.Name = "MinimizedIcon"
 MinimizedIcon.Size = UDim2.new(0, 55, 0, 55)
 MinimizedIcon.Position = UDim2.new(0, 20, 0.4, 0)
 MinimizedIcon.BackgroundColor3 = Color3.fromRGB(220, 35, 35)
-MinimizedIcon.Text = "K"
+MinimizedIcon.Text = "🔱"
 MinimizedIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
 MinimizedIcon.TextSize = 28
 MinimizedIcon.Font = Enum.Font.SourceSansBold
@@ -155,7 +155,7 @@ local StartBtn = Instance.new("TextButton")
 StartBtn.Size = UDim2.new(0, 130, 0, 42)
 StartBtn.Position = UDim2.new(0, 20, 0, 96)
 StartBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 85) -- Green
-StartBtn.Text = "Start"
+StartBtn.Text = "START"
 StartBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 StartBtn.TextSize = 18
 StartBtn.Font = Enum.Font.SourceSansBold
@@ -169,7 +169,7 @@ local StopBtn = Instance.new("TextButton")
 StopBtn.Size = UDim2.new(0, 130, 0, 42)
 StopBtn.Position = UDim2.new(1, -150, 0, 96)
 StopBtn.BackgroundColor3 = Color3.fromRGB(215, 35, 35) -- Red
-StopBtn.Text = "Stop"
+StopBtn.Text = "STOP"
 StopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 StopBtn.TextSize = 18
 StopBtn.Font = Enum.Font.SourceSansBold
@@ -208,13 +208,13 @@ local function startSpamLoop()
 
     task.spawn(function()
         while _G.LoopMessages do
-            local target = (_G.TargetPlayer and _G.TargetPlayer ~= "") and _G.TargetPlayer or "❤️KAISER❤️ H8RS(😝)"
+            local target = (_G.TargetPlayer and _G.TargetPlayer ~= "") and _G.TargetPlayer or "💗KAISER💗 H8RS(🔱)"
 
             local messages = {
-                target .. " TMKX MEH DARK POWER KAISER VOID WORM WAVE GOD FACT WAVE PRIME PARALLEL PRIME(🤣)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
-                target .. " TMKX МЕН PARALLEL DARK KAISER HYPER POWER WAVE PRIME KAISER FACT GODZILLA HYPER(😹)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
-                target .. " TMKX MEH KAISER WORM PARALLEL GOD WAVE HYPER VOID KAISER WAVE WAVE(😝)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
-                target .. " TMKX MEH KAISER WORM PARALLEL LEGEND WAVE HYPER VOID KAISR WAVE POWER(💥)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+                target .. " TMKX MEH DARK POWER KAISER VOID WORM KAISER GOD FACT WAVE KAISER PARALLEL PRIME(💎)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+                target .. " TMKX МЕН PARALLEL DARK KAISER HYPER POWER WAVE PRIME KAISER FACT KAISER HYPER(😹)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+                target .. " TMKX MEH KAISER WORM PARALLEL GOD WAVE HYPER VOID KAISER WAVE WAVE(🙈)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+                target .. " TMKX MEH KAISER WORM PARALLEL LEGEND WAVE HYPER VOID KAISER WAVE POWER(💥)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
             }
 
             for _, msg in ipairs(messages) do
