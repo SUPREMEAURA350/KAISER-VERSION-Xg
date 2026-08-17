@@ -6,14 +6,18 @@ local TextChatService = game:GetService("TextChatService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local LocalPlayer = Players.LocalPlayer
 
--- Clean up any existing instance to avoid UI overlapping
+-- Global Loop & Target Control
+_G.LoopMessages = false
+_G.TargetPlayer = ""
+
+-- Clean up existing instance to avoid duplicate UI
 if LocalPlayer:WaitForChild("PlayerGui"):FindFirstChild("KaiserHubGui") then
     LocalPlayer.PlayerGui.KaiserHubGui:Destroy()
 end
 
--- 1. Auto-Execution Actions (Chat & Brookhaven RP Name/Bio Update)
+-- 1. Auto-Execution Actions (Instant Chat Notification & Brookhaven RP Name/Bio Update)
 local function onExecution()
-    -- Send Chat Message
+    -- Send Instant Chat Message
     pcall(function()
         if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
             local generalChannel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
@@ -43,11 +47,11 @@ ScreenGui.Name = "KaiserHubGui"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
 
--- Main UI Window Frame
+-- Main Frame Window
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 320, 0, 200)
-MainFrame.Position = UDim2.new(0.5, -160, 0.5, -100)
+MainFrame.Size = UDim2.new(0, 320, 0, 240)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -120)
 MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
 MainFrame.BorderSizePixel = 0
 MainFrame.Active = true
@@ -58,7 +62,7 @@ local MainCorner = Instance.new("UICorner")
 MainCorner.CornerRadius = UDim.new(0, 10)
 MainCorner.Parent = MainFrame
 
--- Window Header Bar
+-- Header Bar
 local Header = Instance.new("Frame")
 Header.Size = UDim2.new(1, 0, 0, 36)
 Header.BackgroundColor3 = Color3.fromRGB(30, 30, 42)
@@ -95,12 +99,12 @@ local MinBtnCorner = Instance.new("UICorner")
 MinBtnCorner.CornerRadius = UDim.new(0, 6)
 MinBtnCorner.Parent = MinimizeBtn
 
--- 3. Minimized State Floating Tab (Red Square with 'K' Logo)
+-- 3. Minimized Floating Square Tab (Red with 'K')
 local MinimizedIcon = Instance.new("TextButton")
 MinimizedIcon.Name = "MinimizedIcon"
 MinimizedIcon.Size = UDim2.new(0, 55, 0, 55)
 MinimizedIcon.Position = UDim2.new(0, 20, 0.4, 0)
-MinimizedIcon.BackgroundColor3 = Color3.fromRGB(220, 35, 35) -- Red Color
+MinimizedIcon.BackgroundColor3 = Color3.fromRGB(220, 35, 35)
 MinimizedIcon.Text = "K"
 MinimizedIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
 MinimizedIcon.TextSize = 28
@@ -114,10 +118,34 @@ local IconCorner = Instance.new("UICorner")
 IconCorner.CornerRadius = UDim.new(0, 12)
 IconCorner.Parent = MinimizedIcon
 
--- 4. Single Page Content: Start & Stop Buttons
+-- 4. Target Player Name Input Box
+local TargetBox = Instance.new("TextBox")
+TargetBox.Name = "TargetBox"
+TargetBox.Size = UDim2.new(1, -40, 0, 36)
+TargetBox.Position = UDim2.new(0, 20, 0, 48)
+TargetBox.BackgroundColor3 = Color3.fromRGB(32, 32, 45)
+TargetBox.PlaceholderText = "Target Player Name..."
+TargetBox.PlaceholderColor3 = Color3.fromRGB(130, 130, 150)
+TargetBox.Text = ""
+TargetBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+TargetBox.TextSize = 14
+TargetBox.Font = Enum.Font.SourceSans
+TargetBox.ClearTextOnFocus = false
+TargetBox.Parent = MainFrame
+
+local TargetCorner = Instance.new("UICorner")
+TargetCorner.CornerRadius = UDim.new(0, 8)
+TargetCorner.Parent = TargetBox
+
+-- Update Target Name Variable on Typing
+TargetBox:GetPropertyChangedSignal("Text"):Connect(function()
+    _G.TargetPlayer = TargetBox.Text
+end)
+
+-- 5. Control Buttons (Start / Stop)
 local StartBtn = Instance.new("TextButton")
-StartBtn.Size = UDim2.new(0, 125, 0, 45)
-StartBtn.Position = UDim2.new(0, 20, 0, 58)
+StartBtn.Size = UDim2.new(0, 130, 0, 42)
+StartBtn.Position = UDim2.new(0, 20, 0, 96)
 StartBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 85) -- Green
 StartBtn.Text = "Start"
 StartBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -130,8 +158,8 @@ StartCorner.CornerRadius = UDim.new(0, 8)
 StartCorner.Parent = StartBtn
 
 local StopBtn = Instance.new("TextButton")
-StopBtn.Size = UDim2.new(0, 125, 0, 45)
-StopBtn.Position = UDim2.new(1, -145, 0, 58)
+StopBtn.Size = UDim2.new(0, 130, 0, 42)
+StopBtn.Position = UDim2.new(1, -150, 0, 96)
 StopBtn.BackgroundColor3 = Color3.fromRGB(215, 35, 35) -- Red
 StopBtn.Text = "Stop"
 StopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -154,7 +182,7 @@ CreditsLabel.TextSize = 12
 CreditsLabel.Font = Enum.Font.SourceSans
 CreditsLabel.Parent = MainFrame
 
--- 5. Minimize & Restore Interaction
+-- 6. UI Minimize & Restore Logic
 MinimizeBtn.MouseButton1Click:Connect(function()
     MainFrame.Visible = false
     MinimizedIcon.Visible = true
@@ -165,11 +193,48 @@ MinimizedIcon.MouseButton1Click:Connect(function()
     MinimizedIcon.Visible = false
 end)
 
--- Button Actions Logic
+-- 7. Continuous Message Loop Logic
+local function startSpamLoop()
+    if _G.LoopMessages then return end
+    _G.LoopMessages = true
+
+    task.spawn(function()
+        while _G.LoopMessages do
+            local target = (_G.TargetPlayer and _G.TargetPlayer ~= "") and _G.TargetPlayer or "❤️KAISER❤️ H8RS(😝)"
+
+            local messages = {
+                target .. " TMKX MEH DARK POWER KAISER VOID WORM WAVE GOD FACT WAVE PRIME PARALLEL PRIME(🤣)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+                target .. " TMKX МЕН PARALLEL DARK KAISER HYPER POWER WAVE PRIME KAISER FACT GODZILLA HYPER(😹)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+                target .. " TMKX MEH KAISER WORM PARALLEL GOD WAVE HYPER VOID KAISER WAVE WAVE(😝)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+                target .. " TMKX MEH KAISER WORM PARALLEL LEGEND WAVE HYPER VOID KAISR WAVE POWER(💥)@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+            }
+
+            for _, msg in ipairs(messages) do
+                if not _G.LoopMessages then break end
+                
+                pcall(function()
+                    if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+                        local generalChannel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+                        if generalChannel then
+                            generalChannel:SendAsync(msg)
+                        end
+                    else
+                        ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(msg, "All")
+                    end
+                end)
+
+                task.wait(2)
+            end
+
+            task.wait(3)
+        end
+    end)
+end
+
 StartBtn.MouseButton1Click:Connect(function()
-    print("[KAISER_V1]: Start Pressed")
+    startSpamLoop()
 end)
 
 StopBtn.MouseButton1Click:Connect(function()
-    print("[KAISER_V1]: Stop Pressed")
+    _G.LoopMessages = false
 end)
