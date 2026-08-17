@@ -62,6 +62,14 @@ local MainCorner = Instance.new("UICorner")
 MainCorner.CornerRadius = UDim.new(0, 10)
 MainCorner.Parent = MainFrame
 
+-- Red Border Around Main UI Window
+local MainBorder = Instance.new("UIStroke")
+MainBorder.Name = "MainBorder"
+MainBorder.Color = Color3.fromRGB(255, 0, 80) -- Red Outline
+MainBorder.Thickness = 2
+MainBorder.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+MainBorder.Parent = MainFrame
+
 -- Header Bar
 local Header = Instance.new("Frame")
 Header.Size = UDim2.new(1, 0, 0, 36)
