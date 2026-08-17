@@ -1,0 +1,175 @@
+-- KAISER_V1 Script for Brookhaven RP (100% Custom UI - No Rayfield)
+-- Created by KING_KAISER | Username: SUPREME_AURA350
+
+local Players = game:GetService("Players")
+local TextChatService = game:GetService("TextChatService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+
+-- Clean up any existing instance to avoid UI overlapping
+if LocalPlayer:WaitForChild("PlayerGui"):FindFirstChild("KaiserHubGui") then
+    LocalPlayer.PlayerGui.KaiserHubGui:Destroy()
+end
+
+-- 1. Auto-Execution Actions (Chat & Brookhaven RP Name/Bio Update)
+local function onExecution()
+    -- Send Chat Message
+    pcall(function()
+        if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+            local generalChannel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+            if generalChannel then
+                generalChannel:SendAsync("KAISER_V1 Script Activated!")
+            end
+        else
+            ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer("KAISER_V1 Script Activated!", "All")
+        end
+    end)
+
+    -- Update Brookhaven RP Name and Bio
+    pcall(function()
+        local RPEvent = ReplicatedStorage:FindFirstChild("RE", true) or ReplicatedStorage:FindFirstChild("RPEvent", true)
+        if RPEvent then
+            RPEvent:FireServer("RPName", "KAISER_V2")
+            RPEvent:FireServer("RPBio", "welcome " .. LocalPlayer.Name .. " To Kaiser hub.")
+        end
+    end)
+end
+
+onExecution()
+
+-- 2. Custom ScreenGui & Main Panel Window Construction
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "KaiserHubGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main UI Window Frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 320, 0, 200)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -100)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 10)
+MainCorner.Parent = MainFrame
+
+-- Window Header Bar
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 36)
+Header.BackgroundColor3 = Color3.fromRGB(30, 30, 42)
+Header.BorderSizePixel = 0
+Header.Parent = MainFrame
+
+local HeaderCorner = Instance.new("UICorner")
+HeaderCorner.CornerRadius = UDim.new(0, 10)
+HeaderCorner.Parent = Header
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -40, 1, 0)
+Title.Position = UDim2.new(0, 12, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "KAISER_V1"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 14
+Title.Font = Enum.Font.SourceSansBold
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Header
+
+-- Window Minimize Button (-)
+local MinimizeBtn = Instance.new("TextButton")
+MinimizeBtn.Size = UDim2.new(0, 26, 0, 26)
+MinimizeBtn.Position = UDim2.new(1, -31, 0, 5)
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 60)
+MinimizeBtn.Text = "-"
+MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeBtn.TextSize = 18
+MinimizeBtn.Font = Enum.Font.SourceSansBold
+MinimizeBtn.Parent = Header
+
+local MinBtnCorner = Instance.new("UICorner")
+MinBtnCorner.CornerRadius = UDim.new(0, 6)
+MinBtnCorner.Parent = MinimizeBtn
+
+-- 3. Minimized State Floating Tab (Red Square with 'K' Logo)
+local MinimizedIcon = Instance.new("TextButton")
+MinimizedIcon.Name = "MinimizedIcon"
+MinimizedIcon.Size = UDim2.new(0, 55, 0, 55)
+MinimizedIcon.Position = UDim2.new(0, 20, 0.4, 0)
+MinimizedIcon.BackgroundColor3 = Color3.fromRGB(220, 35, 35) -- Red Color
+MinimizedIcon.Text = "K"
+MinimizedIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizedIcon.TextSize = 28
+MinimizedIcon.Font = Enum.Font.SourceSansBold
+MinimizedIcon.Visible = false
+MinimizedIcon.Active = true
+MinimizedIcon.Draggable = true
+MinimizedIcon.Parent = ScreenGui
+
+local IconCorner = Instance.new("UICorner")
+IconCorner.CornerRadius = UDim.new(0, 12)
+IconCorner.Parent = MinimizedIcon
+
+-- 4. Single Page Content: Start & Stop Buttons
+local StartBtn = Instance.new("TextButton")
+StartBtn.Size = UDim2.new(0, 125, 0, 45)
+StartBtn.Position = UDim2.new(0, 20, 0, 58)
+StartBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 85) -- Green
+StartBtn.Text = "Start"
+StartBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+StartBtn.TextSize = 18
+StartBtn.Font = Enum.Font.SourceSansBold
+StartBtn.Parent = MainFrame
+
+local StartCorner = Instance.new("UICorner")
+StartCorner.CornerRadius = UDim.new(0, 8)
+StartCorner.Parent = StartBtn
+
+local StopBtn = Instance.new("TextButton")
+StopBtn.Size = UDim2.new(0, 125, 0, 45)
+StopBtn.Position = UDim2.new(1, -145, 0, 58)
+StopBtn.BackgroundColor3 = Color3.fromRGB(215, 35, 35) -- Red
+StopBtn.Text = "Stop"
+StopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+StopBtn.TextSize = 18
+StopBtn.Font = Enum.Font.SourceSansBold
+StopBtn.Parent = MainFrame
+
+local StopCorner = Instance.new("UICorner")
+StopCorner.CornerRadius = UDim.new(0, 8)
+StopCorner.Parent = StopBtn
+
+-- Bottom Footer Credits
+local CreditsLabel = Instance.new("TextLabel")
+CreditsLabel.Size = UDim2.new(1, 0, 0, 35)
+CreditsLabel.Position = UDim2.new(0, 0, 1, -40)
+CreditsLabel.BackgroundTransparency = 1
+CreditsLabel.Text = "script Created by KING_KAISER\nUsername: SUPREME_AURA350"
+CreditsLabel.TextColor3 = Color3.fromRGB(160, 160, 175)
+CreditsLabel.TextSize = 12
+CreditsLabel.Font = Enum.Font.SourceSans
+CreditsLabel.Parent = MainFrame
+
+-- 5. Minimize & Restore Interaction
+MinimizeBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = false
+    MinimizedIcon.Visible = true
+end)
+
+MinimizedIcon.MouseButton1Click:Connect(function()
+    MainFrame.Visible = true
+    MinimizedIcon.Visible = false
+end)
+
+-- Button Actions Logic
+StartBtn.MouseButton1Click:Connect(function()
+    print("[KAISER_V1]: Start Pressed")
+end)
+
+StopBtn.MouseButton1Click:Connect(function()
+    print("[KAISER_V1]: Stop Pressed")
+end)
